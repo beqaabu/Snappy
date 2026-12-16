@@ -39,7 +39,12 @@ cp ../docs/icon.png "$ICON"
 
 cat > "$BIN" <<EOF
 #!/bin/sh
-PYTHONPATH="$APP" exec "$APP/venv/bin/python" -m snappy "\$@"
+export PYTHONPATH="$APP"
+# Older desktop portals tell apps apart by their systemd scope, so run in one named after Snappy.
+if systemctl --user show-environment >/dev/null 2>&1; then
+  exec systemd-run --user --scope --quiet --collect --unit="app-snappy-$ID-\$\$.scope" "$APP/venv/bin/python" -m snappy "\$@"
+fi
+exec "$APP/venv/bin/python" -m snappy "\$@"
 EOF
 chmod +x "$BIN"
 

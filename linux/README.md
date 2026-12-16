@@ -31,7 +31,7 @@ sudo apt install python3-venv xclip libxcb-cursor0   # X11
 
 Pictures go to `Screenshots` in your Pictures folder and to the clipboard. Recognition runs on your machine with RapidOCR; nothing is uploaded.
 
-On Wayland the desktop may ask once for permission to take screenshots.
+On Wayland, Snappy needs your permission to take screenshots. The first time, click **Allow screenshots…** in its window, then allow it in the desktop's own prompt.
 
 Not here yet: markup, the timer, the corner preview, window capture and Settings.
 

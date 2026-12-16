@@ -12,6 +12,7 @@ from PySide6.QtWidgets import QApplication
 
 from . import capture, clipboard, core, dbus, recognition
 from .overlay import Overlay
+from .permission import PermissionWindow
 
 
 def to_array(image: QImage):
@@ -40,9 +41,12 @@ class Session(QObject):
             shots = capture.grab_screens()
         except dbus.Cancelled:
             return QApplication.exit(0)
+        except dbus.Refused:
+            return self.ask_permission()
         except Exception as error:
             dbus.notify("Snappy couldn't capture the screen", str(error))
-            return QApplication.exit(1)
+            self.lock.unlock()
+            return self.exit_after_notification(1)
         last_screen = self.settings.value("lastScreen")
         last = self.settings.value("lastSelection")
         for screen, image in shots:
@@ -56,6 +60,13 @@ class Session(QObject):
             overlay.showFullScreen()
             self.overlays.append(overlay)
         QTimer.singleShot(200, lambda: threading.Thread(target=self.warm_up, daemon=True).start())
+
+    def ask_permission(self):
+        self.permission = PermissionWindow()
+        self.permission.declined.connect(self.cancel)
+        # Give the window time to leave the screen before freezing it.
+        self.permission.granted.connect(lambda: QTimer.singleShot(400, self.start))
+        self.permission.show()
 
     @staticmethod
     def warm_up():
@@ -146,9 +157,13 @@ class Session(QObject):
         dbus.notify(title, text[:300])
         self.finish(held)
 
+    @staticmethod
+    def exit_after_notification(code):
+        QTimer.singleShot(dbus.NOTIFICATION_MS, lambda: QApplication.exit(code))
+
     def finish(self, clipboard_held):
         if clipboard_held:
-            return QApplication.exit(0)
+            return self.exit_after_notification(0)
         # Linux clipboards live in the app that filled them, so stay until something else is copied.
         board = QApplication.clipboard()
         board.dataChanged.connect(lambda: None if board.ownsClipboard() else QApplication.exit(0))

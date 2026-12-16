@@ -19,10 +19,12 @@ def _load_and_delete(path: str) -> QImage:
 
 
 def _wayland_desktop() -> QImage:
+    if "GNOME" in os.environ.get("XDG_CURRENT_DESKTOP", "") and not dbus.has_permission():
+        raise dbus.Refused()  # GNOME can't ask yet, and may hang instead of saying so: see permission.py
     try:
         return _load_and_delete(dbus.portal_screenshot())
-    except dbus.Cancelled:
-        raise
+    except (dbus.Cancelled, dbus.Refused):
+        raise  # grim is for desktops without a portal, not a way around a refusal
     except Exception:
         if not shutil.which("grim"):
             raise
