@@ -1,0 +1,6 @@
+PySide6-Essentials>=6.6
+rapidocr>=3.0
+onnxruntime>=1.17
+zxing-cpp>=2.2
+jeepney>=0.8
+numpy
