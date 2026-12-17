@@ -2,7 +2,7 @@
 
 # Snappy
 
-A tiny, Ubuntu-style screenshot tool for macOS. Press one shortcut, pick an area, a window or the whole screen, and click once to capture.
+A tiny, Ubuntu-style screenshot tool for macOS, with a first [Linux version](linux/README.md). Press one shortcut, pick an area, a window or the whole screen, and click once to capture.
 
 **Website:** [beqaabu.github.io/Snappy](https://beqaabu.github.io/Snappy/), with a demo you can try in the browser.
 
@@ -96,6 +96,17 @@ The first build creates a self-signed code signing certificate in `signing/` (gi
 
 On first launch macOS asks for Screen Recording permission. Enable Snappy in **System Settings → Privacy & Security → Screen & System Audio Recording**, then quit and reopen Snappy.
 
+### Linux
+
+A separate Python and Qt version with text copying, markup and full-screen capture. From a clone or the release's source archive:
+
+```sh
+cd linux
+./install.sh --default   # Print opens Snappy
+./install.sh --shift     # or Shift+Print, keeping GNOME's tool on Print
+```
+
+See [`linux/README.md`](linux/README.md) for the packages it needs and what it does.
 
 ## Settings
 

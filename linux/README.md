@@ -1,14 +1,18 @@
 # Snappy for Linux
 
-Press `Print`, drag a box, then copy the text inside it or take a picture. A Python and Qt version of the Mac app; it shares no code with it.
+Press `Print` (or `Shift+Print`), drag a box, then copy the text inside it or take a picture. A Python and Qt version of the Mac app; it shares no code with it.
 
 ## Install
 
+Get the code with `git clone https://github.com/beqaabu/Snappy.git`, or download **Source code (tar.gz)** from the [latest release](https://github.com/beqaabu/Snappy/releases/latest) and extract it. Then, from the `linux` folder:
+
 ```sh
-./install.sh --default
+./install.sh --default   # Print opens Snappy
+./install.sh --shift     # Shift+Print opens Snappy; Print keeps GNOME's screenshot tool
+./install.sh             # no shortcut: set one yourself
 ```
 
-Installs for your user only, without root, and on GNOME makes the `Print` key open Snappy. On other desktops, set the key yourself to run `~/.local/bin/snappy-screenshot`. Leave out `--default` to keep your current `Print` key. Run it again to update.
+It installs for your user only, without root. On GNOME, `--default` and `--shift` set the key for you; on other desktops, set it yourself in your keyboard settings to run `~/.local/bin/snappy-screenshot`. Run the installer again to update or to switch keys.
 
 On Ubuntu or Debian, install these first:
 
@@ -17,7 +21,7 @@ sudo apt install python3-venv wl-clipboard     # Wayland
 sudo apt install python3-venv xclip libxcb-cursor0   # X11
 ```
 
-`./install.sh --uninstall` removes Snappy and gives the `Print` key back.
+`./install.sh --uninstall` removes Snappy and gives `Print` and `Shift+Print` back to GNOME.
 
 ## Use
 

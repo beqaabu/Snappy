@@ -91,7 +91,9 @@ jobs:
           fi
           cat >> notes.md <<'NOTES'
 
-          **Install:** `brew trust --tap beqaabu/tap && brew install --cask beqaabu/tap/snappy-app`, or unzip, move `Snappy.app` to Applications and open it. It isn't signed with an Apple Developer ID, so the first time macOS will block it: click **Open Anyway** in System Settings → Privacy & Security. Then grant Screen Recording access when asked.
+          **Install on macOS:** `brew trust --tap beqaabu/tap && brew install --cask beqaabu/tap/snappy-app`, or unzip, move `Snappy.app` to Applications and open it. It isn't signed with an Apple Developer ID, so the first time macOS will block it: click **Open Anyway** in System Settings → Privacy & Security. Then grant Screen Recording access when asked.
+
+          **Linux:** download **Source code (tar.gz)** below and extract it, then in the `linux` folder run `./install.sh --default` to open Snappy with `Print`, or `./install.sh --shift` to use `Shift+Print` and keep GNOME's own screenshot tool on `Print`. On Ubuntu or Debian, first: `sudo apt install python3-venv wl-clipboard` (Wayland) or `sudo apt install python3-venv xclip libxcb-cursor0` (X11). More in [linux/README.md](https://github.com/beqaabu/Snappy/blob/main/linux/README.md).
           NOTES
 
       # Only after the build succeeded: commit the version bump and tag it.
